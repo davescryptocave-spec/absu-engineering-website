@@ -1,0 +1,78 @@
+/* adminSection/components/StatsCard.css */
+.stats-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border-color: #4A90D9;
+}
+
+.stats-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stats-card__info {
+    flex: 1;
+}
+
+.stats-card__value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #003366;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.stats-card__title {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.stats-card__arrow {
+    font-size: 1rem;
+    color: #94a3b8;
+    transition: transform 0.3s ease;
+    opacity: 0;
+}
+
+.stats-card:hover .stats-card__arrow {
+    opacity: 1;
+    transform: translateX(4px);
+    color: #4A90D9;
+}
+
+@media (max-width: 480px) {
+    .stats-card {
+        padding: 16px 18px;
+    }
+
+    .stats-card__icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+
+    .stats-card__value {
+        font-size: 1.2rem;
+    }
+}

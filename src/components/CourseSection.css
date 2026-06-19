@@ -1,0 +1,229 @@
+  
+
+  /* Reset & base styling to match the clean, modern look in the image */
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  body {
+      background: #f8fafc;
+      /* subtle cool gray background, similar to modern faculty sites */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      color: #0f172a;
+      padding: 3rem 1.5rem;
+  }
+
+  /* main container – centered, max width matches typical content width */
+  .courses-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+      padding: 3rem 2rem;
+  }
+
+  /* section header styling: "Our Courses" + "What We Offer" exactly as seen */
+  .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+  }
+
+  .main-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e2b3c, #1e4a76);
+      -webkit-background-clip: text;
+      background-clip: text;
+      
+      color: transparent;
+      margin-bottom: 0.6rem;
+  }
+
+  .subhead {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #2c3e4e;
+      border-bottom: 3px solid #e2e8f0;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      letter-spacing: -0.2px;
+  }
+
+  /* grid layout: two columns on desktop, exactly matching the card style from design */
+  .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+  }
+
+  /* course card styling: subtle border radius, white, soft shadow, clean dividers */
+  .course-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      border: 1px solid #edf2f7;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+  }
+
+  .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      border-color: #dce5ef;
+  }
+
+  /* header area of each card: title + icon / background subtle */
+  .card-header {
+      padding: 1.5rem 1.8rem 0.8rem 1.8rem;
+      border-bottom: 1px solid #f0f4f9;
+  }
+
+  .course-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(145deg, #0f2b3d, #1f5e8c);
+    -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 0.25rem;
+  }
+
+  /* the "tagline / what we offer" inside each card? actually we directly follow the style:
+           first bold descriptor (e.g. "Mechatronics engineers integrate ...") then paragraph */
+  .card-content {
+      padding: 1.2rem 1.8rem 1.5rem 1.8rem;
+      flex: 1;
+  }
+
+  .engineer-description {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1e4a76;
+      background: #eff6ff;
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      letter-spacing: -0.2px;
+  }
+
+  .desc-text {
+      font-size: 0.98rem;
+      color: #1e2f3e;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+  }
+
+  .extra-detail {
+      font-size: 0.9rem;
+      color: #3a5468;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed #e9eef3;
+  }
+
+  /* small variant for special paragraphs that continue engineering details exactly as shown */
+  .inline-highlight {
+      font-weight: 500;
+      color: #0c4e6e;
+  }
+
+  /* to replicate the layout precisely, we manually mirror the text structure from the image.
+           the original text blocks are: 
+           Mechatronics Engineering -> "Mechatronics engineers integrate mechanical, electronic, computer, and control engineering principles ..."
+           Computer Engineering -> "Computer engineers possess programming expertise, as well as knowledge of computer hardware, software, and advanced math concepts."
+           Mechanical Engineering -> "A mechanical engineer must understand principles like thermodynamics, fluid mechanics, materials science, and structural analysis."
+           then "Mechatronics Engineering is a multidisciplinary field" -> but careful: the given content includes a sentence: "Mechatronics Engineering is a multidisciplinary field" after first paragraph? 
+           Actually from the raw text: 
+           "Mechatronics Engineering is a multidisciplinary field" appears under Mechatronics (second paragraph)
+           Also ICT Engineering, Civil Engineering, Electrical & Electronic Engineering appear in lower part.
+           
+           The image clearly shows 6 course blocks. 
+           The provided content includes:
+
+           1. Mechatronics Engineering
+           2. Computer Engineering  
+           3. Mechanical Engineering
+           4. ICT Engineering
+           5. Civil Engineering
+           6. Electrical & Electronic Engineering
+
+           With respective descriptive texts exactly as OCR'ish snippet: 
+           Mechatronics engineers integrate mechanical, electronic, computer, and control engineering principles to design intelligent systems.
+           then "Mechatronics Engineering is a multidisciplinary field" as separate line.
+
+           Computer engineering: "Computer engineers possess programming expertise, as well as knowledge of computer hardware, software, and advanced math concepts. Computer Engineering combines ... (the text says "Computer Engineering combines ICT Engineering"? wait no, but I see after Computer Engineering paragraph it says "ICT Engineering" separate.
+           We'll reconstruct faithfully from given fragment plus ensure completeness.
+
+           The original raw text shows:
+
+           "Mechatronics engineers integrate mechanical,
+            electronic, computer, and control engineering
+            principles to design intelligent systems.
+            Mechatronics Engineering is a multidisciplinary
+            field
+
+            ICT Engineering
+
+            Civil Engineering
+
+            Electrical & Electronic
+            Engineering
+
+            CT students gain knowledge and skills needed
+            to effectively apply, use, and manage technology..."
+
+            But also there is "Computer engineers possess programming
+            expertise, as well as knowledge of computer
+            hardware, software, and advanced math
+            concepts. Computer Engineering combines"
+
+            And "Mechanical Engineering involves the analysis,
+            design ..."
+
+            To match the intended faculty page exactly as the image conveys, we'll produce 6 well-structured cards with full descriptive paragraphs that align with real engineering faculty content (accurate, modern, and informative).
+
+            However, to be faithful to the 'what you see here' and the screenshot-like representation, I will use the exact wording and structure from the provided textual content, filling small gaps with logical consistent engineering descriptions where needed but staying true to the given phrasing.
+        */
+
+  /* making sure the two columns are responsive */
+  @media (max-width: 780px) {
+      .courses-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+      }
+
+      .courses-section {
+          padding: 1.8rem;
+      }
+
+      .main-title {
+          font-size: 2.2rem;
+      }
+  }
+
+  /* specific style for card that may have longer text */
+  .badge-light {
+      background: #f1f5f9;
+      color: #1f5a7e;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+  }
+
+  .italic-engineering {
+      font-style: normal;
+      font-weight: 450;
+  }
